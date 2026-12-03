@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotomatón gratis · @mhshot.raw</title>
+<meta name="description" content="Fotomatón online gratis: haz o sube 3 o 4 fotos y descarga tu tira.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- EXTERIOR -->
+  <section id="intro" class="screen active">
+    <div class="booth" id="booth">
+      <div class="sign">FOTOMATÓN</div>
+      <div class="opening">
+        <div class="inside"><div class="stool"></div></div>
+        <div class="curtain l"></div>
+        <div class="curtain r"></div>
+      </div>
+    </div>
+    <button id="enter" class="btn big">Entrar</button>
+    <p class="note">Gratis · sin registro · tus fotos no salen de tu dispositivo</p>
+  </section>
+
+  <!-- MENÚ INICIAL -->
+  <section id="menu" class="screen">
+    <h1 class="title">¿Cómo quieres tus fotos?</h1>
+    <div class="menu-grid">
+      <button class="card" data-go="camera">
+        <span class="card-t">Cámara</span>
+        <span class="card-d">Foto con temporizador</span>
+      </button>
+      <button class="card" data-go="upload">
+        <span class="card-t">Subir fotos</span>
+        <span class="card-d">Desde tu galería</span>
+      </button>
+      <button class="card exit" id="exit">
+        <span class="card-t">Salir</span>
+        <span class="card-d">Volver a la calle</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CÁMARA -->
+  <section id="camera" class="screen">
+    <div class="studio">
+      <div class="viewer">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="count"></div>
+        <div id="flash"></div>
+        <p id="camMsg" class="viewer-msg"></p>
+      </div>
+      <aside class="panel">
+        <h2>Cámara</h2>
+        <div class="field"><span class="lbl">Número de fotos</span>
+          <div class="seg" data-group="n"><button data-v="3">3</button><button data-v="4">4</button></div>
+        </div>
+        <div class="field"><span class="lbl">Temporizador (segundos)</span>
+          <div class="seg" data-group="timer"><button data-v="3">3</button><button data-v="5">5</button><button data-v="8">8</button></div>
+        </div>
+        <p id="progress" class="progress"></p>
+        <button id="start" class="btn">Empezar</button>
+        <button class="btn ghost" data-go="menu">Volver</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SUBIR FOTOS -->
+  <section id="upload" class="screen">
+    <div class="studio">
+      <div class="viewer slots-wrap">
+        <div id="slots" class="slots"></div>
+      </div>
+      <aside class="panel">
+        <h2>Subir fotos</h2>
+        <div class="field"><span class="lbl">Número de fotos</span>
+          <div class="seg" data-group="n"><button data-v="3">3</button><button data-v="4">4</button></div>
+        </div>
+        <input id="file" type="file" accept="image/*" multiple hidden>
+        <button id="pick" class="btn">Elegir fotos</button>
+        <p class="hint">Toca una foto para rencuadrarla o girarla.</p>
+        <button id="clear" class="btn ghost">Vaciar</button>
+        <button id="goResultUp" class="btn crimson" disabled>Seguir</button>
+        <button class="btn ghost" data-go="menu">Volver</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTADO / ESTILO -->
+  <section id="result" class="screen">
+    <div class="studio">
+      <div id="stripbox" class="stripbox"></div>
+      <aside class="panel">
+        <h2>Tu tira</h2>
+        <div class="field"><span class="lbl">Estilo</span>
+          <div class="seg wrap" data-group="style">
+            <button data-v="clasico">Clásico</button>
+            <button data-v="noche">Noche</button>
+            <button data-v="retro">Retro</button>
+            <button data-v="color">Color</button>
+          </div>
+          <label class="colorpick">Color de fondo <input type="color" id="color" value="#c42a47"></label>
+        </div>
+        <div class="field"><span class="lbl">Filtro</span>
+          <div class="seg" data-group="filter">
+            <button data-v="normal">Normal</button>
+            <button data-v="bn">B/N</button>
+            <button data-v="sepia">Sepia</button>
+          </div>
+        </div>
+        <button id="print" class="btn crimson">Sacar mi tira</button>
+        <button id="retake" class="btn ghost">Repetir fotos</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SALIDA -->
+  <section id="done" class="screen">
+    <div class="done-wrap">
+      <div class="outlet">
+        <div class="slotbar"></div>
+        <div class="window"><img id="stripImg" alt="Tu tira de fotomatón"></div>
+      </div>
+      <div class="done-side">
+        <h2 id="ready" class="ready" hidden>¡LISTO!</h2>
+        <div id="doneActions" class="done-actions" hidden>
+          <a id="download" class="btn" download="fotomaton.png">Descargar tira</a>
+          <button id="nativeShare" class="btn crimson" hidden>Compartir</button>
+          <div class="share-row">
+            <a id="shWa" class="chip" target="_blank" rel="noopener">WhatsApp</a>
+            <a id="shX" class="chip" target="_blank" rel="noopener">X</a>
+            <a id="shFb" class="chip" target="_blank" rel="noopener">Facebook</a>
+            <button id="shCopy" class="chip">Copiar enlace</button>
+          </div>
+          <button class="btn ghost" data-go="menu">Hacer otra tira</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="editor">
+  <canvas id="edCanvas" width="600" height="450"></canvas>
+  <div class="ed-tools">
+    <button id="rotL" class="btn ghost small" aria-label="Girar a la izquierda">↺ Girar</button>
+    <button id="rotR" class="btn ghost small" aria-label="Girar a la derecha">↻ Girar</button>
+    <input id="zoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom">
+  </div>
+  <div class="ed-tools">
+    <button id="edCancel" class="btn ghost small">Cancelar</button>
+    <button id="edOk" class="btn small">Aplicar</button>
+  </div>
+</dialog>
+
+<footer class="credit">
+  <img src="assets/logo.svg" alt="" onerror="this.style.display='none'">
+  <span>Web creada por <a href="https://www.instagram.com/mhshot.raw" target="_blank" rel="noopener">@mhshot.raw</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
